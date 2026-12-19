@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fardeen Handloom · Royal Heritage Zari Kota Doria</title>
-<meta name="description" content="Fardeen Handloom: royal heritage zari Kota doria sarees. See how a handloom saree is made, then ask about any saree on WhatsApp.">
+<title>Royal Heritage Zari Kota Doria Saree</title>
+<meta name="description" content="Royal Heritage Zari Kota Doria Saree. See how a handloom saree is made, then ask about any saree on WhatsApp.">
 <!-- a demo until the client approves it: keep it out of search results -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fardeen Handloom · Royal Heritage Zari Kota Doria">
+<meta property="og:title" content="Royal Heritage Zari Kota Doria Saree">
 <meta property="og:description" content="Handwoven zari Kota doria sarees. See how a handloom saree is made, then ask about any saree on WhatsApp.">
 <meta property="og:image" content="assets/img/saree-103-mehendi-jaal.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
@@ -281,7 +281,7 @@ p{margin:0}
     <figure class="frame"><img src="assets/img/saree-103-mehendi-jaal.jpg" alt="A finished mehendi green Kota zari saree with a gold and silver jaal" style="object-position:50% 40%"></figure>
     <div class="making__shade"></div>
 
-    <div class="cap"><p class="caps">Royal Heritage Zari Kota Doria</p><h1>Woven by hand, <i>thread by thread.</i></h1><p>Scroll to see how a handloom saree is made, from the first thread to the last.</p><div class="row"><a class="btn btn--light" href="#collection" data-link>View the collection</a><a class="link" data-wa="Hi, I'd like to see your sarees" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
+    <div class="cap"><p class="caps" data-shop></p><h1>Woven by hand, <i>thread by thread.</i></h1><p>Scroll to see how a handloom saree is made, from the first thread to the last.</p><div class="row"><a class="btn btn--light" href="#collection" data-link>View the collection</a><a class="link" data-wa="Hi, I'd like to see your sarees" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
     <div class="cap"><p class="caps">01 · The warp</p><h2>Thousands of threads, <i>laid out by hand.</i></h2><p>Before anything is woven, the lengthwise threads are measured, stretched and wound, every one of them counted.</p></div>
     <div class="cap"><p class="caps">02 · The threading</p><h2>Each thread, <i>passed through by hand.</i></h2><p>The threads are drawn one by one through the heddles and the reed. This slow work decides how the checks will fall.</p></div>
     <div class="cap"><p class="caps">03 · The design</p><h2>The motif, <i>planned row by row.</i></h2><p>Every buti is worked out before weaving begins, so the weaver knows where the zari goes in each line of the cloth.</p></div>
@@ -297,7 +297,7 @@ p{margin:0}
 
 <section class="intro">
   <div class="intro__text">
-    <p class="caps reveal">Royal Heritage Zari Kota Doria</p>
+    <p class="caps reveal" data-shop></p>
     <p class="intro__quote reveal">Kota doria is woven from cotton and silk, <i>sheer as a breath of air,</i> with gold worked into its checks by hand. Every saree here carries that heritage, from the loom to your hands.</p>
     <p class="intro__sign reveal" data-shop></p>
   </div>
@@ -402,7 +402,7 @@ p{margin:0}
 <footer class="footer">
   <div class="footer__mark"><img src="assets/img/motif-bouquet.webp" alt="" loading="lazy"><b data-shop-mark></b><small data-shop-tag></small></div>
   <div class="footer__cols">
-    <div><h4>Royal Heritage Zari Kota Doria</h4><p style="max-width:34ch">Cotton and silk, woven by hand, with gold in the checks. Ask about any saree on WhatsApp.</p></div>
+    <div><h4 data-shop></h4><p style="max-width:34ch">Cotton and silk, woven by hand, with gold in the checks. Ask about any saree on WhatsApp.</p></div>
     <div><h4>Explore</h4><a href="#making" data-link>The making</a><a href="#collection" data-link>Collection</a><a href="#closer" data-link>Close look</a><a href="#visit" data-link>Visit</a></div>
     <div><h4>Ask</h4><a data-wa="Hi, I'd like to see your sarees" target="_blank" rel="noopener">WhatsApp</a><a href="https://sdventure.in/app/" target="_blank" rel="noopener">Owner login</a></div>
     <div><h4>Photographs of weaving</h4><p class="credits" id="credits"></p></div>
@@ -424,23 +424,28 @@ p{margin:0}
       To add a saree: put its photo in assets/img and add one line.
 ================================================================= */
 const SHOP = {
-  name: 'Fardeen Handloom',
-  mark: 'Fardeen Handloom',                  // the wordmark in the header and footer
-  tagline: 'Royal Heritage Zari Kota Doria',
-  whatsapp: '',           // digits with country code, e.g. 9198xxxxxxxx
+  name: 'Royal Heritage Zari Kota Doria Saree',   // as on the GST certificate
+  mark: 'Royal Heritage',                  // the wordmark in the header and footer
+  tagline: 'Zari Kota Doria Saree',
+  whatsapp: '916377616733',           // digits with country code, e.g. 9198xxxxxxxx
   address: '',
   mapsQuery: '',
   hours: ''
 };
 const CATALOG = [
-  {no: 101, photo: 'saree-101-ivory-rose.jpg',   name: 'Ivory with rose border', note: 'Copper and silver flower buttas, a rose-pink border and a woven copper pallu.',
+  {no: 101, kind: 'Zari Kota doria', photo: 'saree-101-ivory-rose.jpg',   name: 'Ivory with rose border', note: 'Copper and silver flower buttas, a rose-pink border and a woven copper pallu.',
    parts: [{part: 'Body', x: .2, y: .76, z: 3.4, name: 'Copper flower butta'}, {part: 'Border', x: .3, y: .96, z: 5, name: 'Rose zari border'}, {part: 'Pallu', x: .72, y: .45, z: 3.2, name: 'Woven copper pallu', zoom: 1}]},
-  {no: 102, photo: 'saree-102-rani-pink.jpg',    name: 'Rani pink bouquet',      note: 'Multicolour flower bunches, a silver checked pallu and a matching blouse piece.',
+  {no: 102, kind: 'Zari Kota doria', photo: 'saree-102-rani-pink.jpg',    name: 'Rani pink bouquet',      note: 'Multicolour flower bunches, a silver checked pallu and a matching blouse piece.',
    parts: [{part: 'Body', x: .37, y: .43, z: 3.6, name: 'Flower bunch'}, {part: 'Border', x: .4, y: .93, z: 5, name: 'Silver-lined border'}, {part: 'Pallu', x: .63, y: .62, z: 3.6, name: 'Silver checked pallu', zoom: 1}]},
-  {no: 103, photo: 'saree-103-mehendi-jaal.jpg', name: 'Mehendi green jaal',     note: 'Gold and silver flowers woven all over, with a contrast red blouse piece.',
+  {no: 103, kind: 'Zari Kota doria', photo: 'saree-103-mehendi-jaal.jpg', name: 'Mehendi green jaal',     note: 'Gold and silver flowers woven all over, with a contrast red blouse piece.',
    parts: [{part: 'Body', x: .47, y: .66, z: 3.2, name: 'Gold and silver jaal'}, {part: 'Border', x: .4, y: .975, z: 5.5, name: 'Diamond lattice border'}, {part: 'Pallu', x: .86, y: .6, z: 3.2, name: 'Woven pallu', zoom: 1}]},
-  {no: 104, photo: 'saree-104-blush-parrot.jpg', name: 'Blush parrot pallu',     note: 'Pastel flower blocks, with parrots in silver roundels across the pallu.',
-   parts: [{part: 'Body', x: .3, y: .5, z: 3.4, name: 'Flower blocks'}, {part: 'Border', x: .35, y: .97, z: 5.5, name: 'Pastel border'}, {part: 'Pallu', x: .64, y: .46, z: 3.6, name: 'Parrot roundel', zoom: 1}]}
+  {no: 104, kind: 'Zari Kota doria', photo: 'saree-104-blush-parrot.jpg', name: 'Blush parrot pallu',     note: 'Pastel flower blocks, with parrots in silver roundels across the pallu.',
+   parts: [{part: 'Body', x: .3, y: .5, z: 3.4, name: 'Flower blocks'}, {part: 'Border', x: .35, y: .97, z: 5.5, name: 'Pastel border'}, {part: 'Pallu', x: .64, y: .46, z: 3.6, name: 'Parrot roundel', zoom: 1}]},
+  // 105 and 106 have no fabric line until the shop confirms what they are woven from
+  {no: 105, photo: 'saree-105-flower-vine.jpg',  name: 'Flower vine border',     note: 'A shimmering striped body with a border of embroidered flowers and white vines. In rose gold, champagne and gold.',
+   parts: [{part: 'Body', x: .3, y: .3, z: 3.2, name: 'Shimmering stripes'}, {part: 'Border', x: .55, y: .82, z: 3, name: 'Embroidered flower vine', zoom: 1}, {part: 'End', x: .6, y: .35, z: 3.6, name: 'Tasselled end'}]},
+  {no: 106, photo: 'saree-106-garden-jaal.jpg',  name: 'Arched garden jaal',     note: 'Flowering plants in arched panels, a woven lattice pallu and flower-chain borders. In teal, wine, navy and coffee brown.',
+   parts: [{part: 'Body', x: .25, y: .3, z: 3, name: 'Arched flower panels'}, {part: 'Border', x: .35, y: .88, z: 4, name: 'Flower-chain border'}, {part: 'Pallu', x: .75, y: .4, z: 3, name: 'Woven lattice pallu', zoom: 1}]}
 ];
 // the weaving photographs are other people's work, shared under these licences
 const CREDITS = [
@@ -466,7 +471,7 @@ document.getElementById('pieces').innerHTML = CATALOG.map((s, i) => {
     </div>
     <div class="piece__text reveal">
       <span class="piece__no">No. ${s.no}</span>
-      <p class="caps">Zari Kota doria</p>
+      ${s.kind ? `<p class="caps">${esc(s.kind)}</p>` : ''}
       <h3>${esc(s.name)}</h3>
       <p>${esc(s.note)}</p>
       ${parts.length ? `<div class="parts">${parts.map((d, j) => `<figure><span class="pinked" data-crop="${s.no}:${j}" data-z="1"></span><figcaption>${esc(d.part)}</figcaption></figure>`).join('')}</div>` : ''}
@@ -483,7 +488,7 @@ document.getElementById('credits').innerHTML = CREDITS.filter(c => c[2]).map(([w
   document.querySelectorAll('[data-shop-mark]').forEach(el => el.textContent = SHOP.mark);
   document.querySelectorAll('[data-shop-tag]').forEach(el => el.textContent = SHOP.tagline);
   document.querySelectorAll('[data-shop-initial]').forEach(el => el.textContent = SHOP.name.charAt(0));
-  document.title = SHOP.name + ' · ' + SHOP.tagline;
+  document.title = SHOP.name;
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(a.dataset.wa); });
   document.getElementById('addr').textContent = SHOP.address || 'Message us on WhatsApp and we will send you the location.';
   document.getElementById('hours').textContent = SHOP.hours || 'Ask on WhatsApp for today’s timings. Our WhatsApp replies at any hour.';

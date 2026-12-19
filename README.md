@@ -1,4 +1,4 @@
-# Fardeen Handloom · Royal Heritage Zari Kota Doria · demo website (v7)
+# Royal Heritage Zari Kota Doria Saree · demo website (v8)
 
 A static boutique site: no build step, no server, no database. Built by SD Ventures following `docs/WEBSITE_GUIDE.md` in the AI-SaaS repository.
 
@@ -19,7 +19,7 @@ Do not write a price unless Irfan bhai gives it.
 
 ## What the site has
 
-- [x] Header: "Fardeen Handloom" in the middle with "Royal Heritage Zari Kota Doria" beneath, the menu split either side
+- [x] Header: "Royal Heritage" in the middle with "Zari Kota Doria Saree" beneath, the menu split either side
 - [x] The making: six full-screen photographs of handloom weaving rising one over the other as you scroll, ending on his saree
 - [x] Opening words with a parrot and a bouquet cut out of his own sarees, standing in for painted illustrations
 - [x] The khat: "8 + 6 = 1" set large, explaining the cotton and silk check
