@@ -116,6 +116,43 @@ p{margin:0}
 .khat__copy .caps{color:var(--zari)}
 .khat__copy p{color:var(--ink-2);max-width:40ch}
 
+/* ---- every saree, as a boutique grid: a second photo on hover, all photos on click */
+.shop__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.shop__head .caps{color:var(--zari);margin-bottom:14px}
+.shop__head h2{font-size:clamp(2.4rem,4.6vw,4.4rem)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--line);background:none;color:var(--ink-2);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.filters button[aria-pressed="true"]{border-color:var(--indigo);background:var(--indigo);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}.filters{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.filters button{flex:none}.tile__foot{flex-direction:column;align-items:flex-start;gap:6px}.viewer__main{max-height:60vh}}
+.tile{display:flex;flex-direction:column;cursor:pointer}
+.tile[hidden]{display:none!important}
+.tile__img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.tile__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s}
+.tile__img img + img{opacity:0}
+.tile:hover .tile__img img + img,.tile:focus-visible .tile__img img + img{opacity:1}
+.tile:hover .tile__img img:only-child{transform:scale(1.04)}
+.tile__count{position:absolute;right:10px;bottom:10px;background:var(--paper);padding:5px 8px;font:500 10px/1 var(--sans);letter-spacing:.16em;color:var(--ink-2)}
+.tile__no{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--zari)}
+.tile h3{font-size:1.35rem;line-height:1.15;margin:2px 0 4px}
+.tile__colour{color:var(--ink-3);font-size:.9rem}
+.tile__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:.88rem;color:var(--ink-2)}
+.tile__foot .link{font-size:10.5px;padding-bottom:4px}
+.viewer{border:0;padding:0;max-width:min(1100px,94vw);width:100%;max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink)}
+.viewer::backdrop{background:rgba(20,16,28,.72)}
+.viewer__in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (max-width:800px){.viewer__in{grid-template-columns:minmax(0,1fr)}}
+.viewer__main{background:var(--paper-2);aspect-ratio:4/5;max-height:84vh;width:100%}
+.viewer__main img{width:100%;height:100%;object-fit:contain}
+.viewer__side{padding:34px 30px;display:flex;flex-direction:column;gap:14px}
+.viewer__side h3{font-size:2rem;line-height:1.1}
+.viewer__thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.viewer__thumbs button{width:62px;height:62px;padding:0;border:1px solid transparent;background:none;cursor:pointer}
+.viewer__thumbs button[aria-current="true"]{border-color:var(--zari)}
+.viewer__thumbs img{width:100%;height:100%;object-fit:cover}
+.viewer__close{position:absolute;top:10px;right:12px;background:var(--paper);border:1px solid var(--line);font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:10px 12px;cursor:pointer}
+
 /* ---- shared section padding */
 .sec{padding:clamp(90px,14vh,150px) var(--pad)}
 
@@ -263,7 +300,7 @@ p{margin:0}
 <body>
 
 <header class="head">
-  <nav aria-label="Main"><a href="#making" data-link>The making</a><a href="#collection" data-link>Collection</a></nav>
+  <nav aria-label="Main"><a href="#making" data-link>The making</a><a href="#collection" data-link>Collection</a><a href="#sarees" data-link>All sarees</a></nav>
   <a class="wordmark" href="#making" data-link><b data-shop-mark></b><small data-shop-tag></small></a>
   <nav aria-label="More"><a href="#closer" data-link>Close look</a><a href="#visit" data-link>Visit</a><a data-wa="Hi, I'd like to see your sarees" target="_blank" rel="noopener">WhatsApp</a></nav>
   <a class="menu-wa" data-wa="Hi, I'd like to see your sarees" target="_blank" rel="noopener">WhatsApp</a>
@@ -318,11 +355,33 @@ p{margin:0}
 
 <section class="sec" id="collection">
   <div class="look__head">
-    <div><p class="caps reveal">The collection</p><h2 class="reveal">Four sarees, <i>this season</i></h2></div>
+    <div><p class="caps reveal">The collection</p><h2 class="reveal">Six designs, <i>this season</i></h2></div>
     <p class="reveal">Each one shown whole, with a closer look at its body, border and pallu. Ask on WhatsApp for price, colours and availability.</p>
   </div>
   <div id="pieces"></div>
 </section>
+
+<section class="sec shop" id="sarees">
+  <div class="shop__head">
+    <div><p class="caps reveal">All sarees</p><h2 class="reveal">Every saree, <i>every colour</i></h2></div>
+    <div class="filters" id="filters" role="group" aria-label="Show a design"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+<dialog class="viewer" id="viewer" aria-label="Saree photos">
+  <button class="viewer__close" id="viewer-close">Close</button>
+  <div class="viewer__in">
+    <div class="viewer__main"><img id="viewer-img" alt=""></div>
+    <div class="viewer__side">
+      <span class="tile__no" id="viewer-no"></span>
+      <h3 id="viewer-name"></h3>
+      <p class="tile__colour" id="viewer-colour"></p>
+      <div class="viewer__thumbs" id="viewer-thumbs"></div>
+      <p style="color:var(--ink-2)">Price on request. Send the number on WhatsApp for the price, stock and delivery.</p>
+      <a class="btn" id="viewer-wa" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </div>
+</dialog>
 
 <div class="border-strip" aria-hidden="true"></div>
 
@@ -480,6 +539,69 @@ document.getElementById('pieces').innerHTML = CATALOG.map((s, i) => {
     ${m ? `<img class="motif" src="assets/img/motif-${m[0]}.webp" alt="" loading="lazy" style="${m[1]}">` : ''}
   </article>`;
 }).join('');
+
+
+// every saree in stock, one line each; photos are in assets/img, first photo is the tile, second shows on hover
+const STOCK = [
+  {no: '101',   name: 'Ivory with rose border', colour: 'Ivory, rose-pink border', photos: ['s38', 's39', 's37']},
+  {no: '102',   name: 'Rani pink bouquet',      colour: 'Rani pink',               photos: ['s29', 's32', 's31', 's30']},
+  {no: '103',   name: 'Mehendi green jaal',     colour: 'Mehendi green',           photos: ['saree-103-mehendi-jaal']},
+  {no: '104',   name: 'Blush parrot pallu',     colour: 'Blush, maroon blouse',    photos: ['s33', 's35', 's36', 's34']},
+  {no: '105 A', name: 'Flower vine border',     colour: 'Rose gold',               photos: ['s40', 's43']},
+  {no: '105 B', name: 'Flower vine border',     colour: 'Champagne',               photos: ['s41', 's43']},
+  {no: '105 C', name: 'Flower vine border',     colour: 'Gold',                    photos: ['s42', 's43']},
+  {no: '106 A', name: 'Arched garden jaal',     colour: 'Teal',                    photos: ['s44', 's47']},
+  {no: '106 B', name: 'Arched garden jaal',     colour: 'Wine',                    photos: ['s45']},
+  {no: '106 C', name: 'Arched garden jaal',     colour: 'Navy',                    photos: ['s46']},
+  {no: '106 D', name: 'Arched garden jaal',     colour: 'Coffee brown',            photos: ['s48']}
+];
+const img = f => `assets/img/${f}.jpg`;
+const waLink = s => 'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(`Hi, I'd like to know about saree No. ${s.no} (${s.name}, ${s.colour})`);
+document.getElementById('grid').innerHTML = STOCK.map((s, i) => `
+  <article class="tile reveal" tabindex="0" data-i="${i}" data-design="${esc(s.no.split(' ')[0])}" aria-label="No. ${esc(s.no)}, ${esc(s.name)}, ${esc(s.colour)}">
+    <div class="tile__img">${s.photos.slice(0, 2).map(f => `<img src="${img(f)}" alt="" loading="lazy">`).join('')}${s.photos.length > 2 ? `<span class="tile__count">${s.photos.length} photos</span>` : ''}</div>
+    <span class="tile__no">No. ${esc(s.no)}</span>
+    <h3>${esc(s.name)}</h3>
+    <span class="tile__colour">${esc(s.colour)}</span>
+    <div class="tile__foot"><span>Price on request</span><a class="link" href="${waLink(s)}" target="_blank" rel="noopener">Enquire</a></div>
+  </article>`).join('');
+
+const designs = [...new Set(STOCK.map(s => s.no.split(' ')[0]))];
+const filters = document.getElementById('filters');
+filters.innerHTML = ['All', ...designs].map((d, i) => `<button type="button" data-d="${d}" aria-pressed="${i === 0}">${d === 'All' ? 'All' : 'No. ' + d}</button>`).join('');
+filters.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.tile').forEach(t => t.hidden = b.dataset.d !== 'All' && t.dataset.design !== b.dataset.d);
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+});
+
+const viewer = document.getElementById('viewer');
+function openViewer(s){
+  const show = k => {
+    document.getElementById('viewer-img').src = img(s.photos[k]);
+    document.getElementById('viewer-img').alt = `No. ${s.no}, ${s.name}, photo ${k + 1} of ${s.photos.length}`;
+    document.querySelectorAll('#viewer-thumbs button').forEach((b, j) => b.setAttribute('aria-current', j === k));
+  };
+  document.getElementById('viewer-no').textContent = 'No. ' + s.no;
+  document.getElementById('viewer-name').textContent = s.name;
+  document.getElementById('viewer-colour').textContent = s.colour;
+  document.getElementById('viewer-wa').href = waLink(s);
+  const thumbs = document.getElementById('viewer-thumbs');
+  thumbs.innerHTML = s.photos.length > 1 ? s.photos.map((f, j) => `<button type="button" aria-label="Photo ${j + 1}"><img src="${img(f)}" alt=""></button>`).join('') : '';
+  thumbs.querySelectorAll('button').forEach((b, j) => b.addEventListener('click', () => show(j)));
+  show(0);
+  viewer.showModal();
+}
+document.getElementById('grid').addEventListener('click', e => {
+  if (e.target.closest('a')) return;            // Enquire goes straight to WhatsApp
+  const t = e.target.closest('.tile'); if (t) openViewer(STOCK[+t.dataset.i]);
+});
+document.getElementById('grid').addEventListener('keydown', e => {
+  const t = e.target.closest('.tile'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openViewer(STOCK[+t.dataset.i]); }
+});
+document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 
 document.getElementById('credits').innerHTML = CREDITS.filter(c => c[2]).map(([who, lic, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(who)}</a> (${esc(lic)})`).join(', ') + ', via Wikimedia Commons.';
 
